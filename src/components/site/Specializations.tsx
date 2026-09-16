@@ -29,7 +29,7 @@ const DIRECTIONS = [
 ];
 
 export function Specializations() {
-  const [active, setActive] = useState(DIRECTIONS[0].id);
+  const [active, setActive] = useState(DIRECTIONS[0]!.id);
 
   return (
     <section id="yonalishlar" className="section-pad">

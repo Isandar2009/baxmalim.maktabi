@@ -43,7 +43,7 @@ const ITEMS = [
 ];
 
 export function Facilities() {
-  const [active, setActive] = useState(ITEMS[0]);
+  const [active, setActive] = useState(ITEMS[0]!);
 
   return (
     <section id="imkoniyatlar" className="section-pad">
