@@ -5,7 +5,7 @@ const DIRECTIONS = [
   {
     id: "aniq",
     name: "Aniq fanlar",
-    subjects: "Matematika, Fizika",
+    subjects: "Matematika, Fizika, Ingliz tili",
     icon: Atom,
     points: [
       "Chuqurlashtirilgan nazariy mashg'ulotlar",
