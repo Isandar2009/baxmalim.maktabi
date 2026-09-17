@@ -17,7 +17,7 @@ const DIRECTIONS = [
   {
     id: "tabiiy",
     name: "Tabiiy fanlar",
-    subjects: "Kimyo, Biologiya",
+    subjects: "Kimyo, Biologiya, Ingliz tili",
     icon: FlaskConical,
     points: [
       "Zamonaviy laboratoriya mashg'ulotlari",
