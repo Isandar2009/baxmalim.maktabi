@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { GraduationCap, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV, SCHOOL } from "./data";
+import logoAsset from "@/assets/maktab-logo.png.asset.json";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -9,8 +10,12 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#bosh-sahifa" className="flex items-center gap-3">
-          <span className="surface-navy flex size-11 shrink-0 items-center justify-center rounded-xl">
-            <GraduationCap className="size-6" />
+          <span className="flex size-11 shrink-0 items-center justify-center">
+            <img
+              src={logoAsset.url}
+              alt="Baxmal tumani ixtisoslashtirilgan maktabi logotipi"
+              className="size-11 object-contain"
+            />
           </span>
           <span className="max-w-[13rem] text-sm leading-tight font-semibold sm:max-w-none sm:text-base">
             {SCHOOL.name}
