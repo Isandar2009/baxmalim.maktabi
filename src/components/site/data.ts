@@ -3,7 +3,8 @@ export const SCHOOL = {
   tagline: "Sifatli ta'lim va buyuk kelajak sari birgalikda!",
   founded: 2022,
   rankText: "Respublikaning asosiy 186 ta ixtisoslashtirilgan maktablari ichida 24-o'rin",
-  address: "Jizzax viloyati, Baxmal tumani",
+  address: "Jizzax viloyati, Baxmal tumani, Usmat shaharchasi, PMR3+R6R",
+  mapsLink: "https://maps.google.com/?cid=9999558770249929681",
   phone: "+998 90 000 00 00",
   email: "baxmal.ixtisoslashtirilgan@umail.uz",
 };
