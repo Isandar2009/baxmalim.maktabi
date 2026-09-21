@@ -41,7 +41,8 @@ const ITEMS = [
     icon: Dumbbell,
     title: "Sport zali",
     text: "Jismoniy tarbiya, to'garaklar va maktab ichki musobaqalari uchun keng zal.",
-    image: libraryImg,
+    image: sport2.url,
+    gallery: [sport3.url, sport4.url],
   },
 ];
 
