@@ -30,7 +30,8 @@ const ITEMS = [
     icon: MonitorSmartphone,
     title: "Axborot texnologiyalari xonasi",
     text: "Zamonaviy kompyuterlar, internet va raqamli ta'lim platformalari bilan ishlash imkoniyati.",
-    image: roboticsImg,
+    image: it5.url,
+    gallery: [it6.url, it7.url],
   },
   {
     id: "lib",
