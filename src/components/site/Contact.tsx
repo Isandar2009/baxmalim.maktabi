@@ -65,11 +65,27 @@ export function Contact() {
 
             <div className="overflow-hidden rounded-3xl border border-border bg-card">
               <iframe
-                title="Baxmal tumani xaritada"
-                src="https://www.google.com/maps?q=Baxmal%20tumani%2C%20Jizzax%20viloyati&output=embed"
+                title="Baxmal tumani ixtisoslashtirilgan maktabi xaritada"
+                src="https://www.google.com/maps?q=39.802083,68.390833&z=16&hl=uz&output=embed"
                 loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
                 className="h-72 w-full border-0"
+                allowFullScreen
               />
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+                <p className="text-sm text-muted-foreground">
+                  Usmat shaharchasi, Baxmal tumani
+                </p>
+                <a
+                  href={SCHOOL.mapsLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+                >
+                  <MapPin className="size-4" />
+                  Xaritada ochish
+                </a>
+              </div>
             </div>
           </div>
 
