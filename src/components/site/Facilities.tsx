@@ -106,6 +106,19 @@ export function Facilities() {
             <div className="p-6">
               <h3 className="text-lg font-semibold">{active.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{active.text}</p>
+              {"gallery" in active && Array.isArray(active.gallery) && (
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {active.gallery.map((src) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={active.title}
+                      loading="lazy"
+                      className="h-28 w-full rounded-xl object-cover sm:h-32"
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
