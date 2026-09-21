@@ -3,6 +3,9 @@ import { FlaskConical, Bot, MonitorSmartphone, BookOpen, Dumbbell } from "lucide
 import labImg from "@/assets/lab.jpg";
 import roboticsImg from "@/assets/robotics.jpg";
 import libraryImg from "@/assets/library.jpg";
+import sport2 from "@/assets/sport-2.png.asset.json";
+import sport3 from "@/assets/sport-3.png.asset.json";
+import sport4 from "@/assets/sport-4.png.asset.json";
 
 const ITEMS = [
   {
