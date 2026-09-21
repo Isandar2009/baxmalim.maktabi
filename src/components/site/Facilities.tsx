@@ -3,6 +3,9 @@ import { FlaskConical, Bot, MonitorSmartphone, BookOpen, Dumbbell } from "lucide
 import labImg from "@/assets/lab.jpg";
 import roboticsImg from "@/assets/robotics.jpg";
 import libraryImg from "@/assets/library.jpg";
+import sport2 from "@/assets/sport-2.png.asset.json";
+import sport3 from "@/assets/sport-3.png.asset.json";
+import sport4 from "@/assets/sport-4.png.asset.json";
 
 const ITEMS = [
   {
@@ -38,7 +41,8 @@ const ITEMS = [
     icon: Dumbbell,
     title: "Sport zali",
     text: "Jismoniy tarbiya, to'garaklar va maktab ichki musobaqalari uchun keng zal.",
-    image: libraryImg,
+    image: sport2.url,
+    gallery: [sport3.url, sport4.url],
   },
 ];
 
@@ -102,6 +106,19 @@ export function Facilities() {
             <div className="p-6">
               <h3 className="text-lg font-semibold">{active.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{active.text}</p>
+              {"gallery" in active && Array.isArray(active.gallery) && (
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {active.gallery.map((src) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={active.title}
+                      loading="lazy"
+                      className="h-28 w-full rounded-xl object-cover sm:h-32"
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
