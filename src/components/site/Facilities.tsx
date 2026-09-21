@@ -6,6 +6,9 @@ import libraryImg from "@/assets/library.jpg";
 import sport2 from "@/assets/sport-2.png.asset.json";
 import sport3 from "@/assets/sport-3.png.asset.json";
 import sport4 from "@/assets/sport-4.png.asset.json";
+import it5 from "@/assets/it-5.png.asset.json";
+import it6 from "@/assets/it-6.png.asset.json";
+import it7 from "@/assets/it-7.png.asset.json";
 
 const ITEMS = [
   {
@@ -27,7 +30,8 @@ const ITEMS = [
     icon: MonitorSmartphone,
     title: "Axborot texnologiyalari xonasi",
     text: "Zamonaviy kompyuterlar, internet va raqamli ta'lim platformalari bilan ishlash imkoniyati.",
-    image: roboticsImg,
+    image: it5.url,
+    gallery: [it6.url, it7.url],
   },
   {
     id: "lib",
