@@ -66,7 +66,7 @@ export function Contact() {
             <div className="overflow-hidden rounded-3xl border border-border bg-card">
               <iframe
                 title="Baxmal tumani ixtisoslashtirilgan maktabi xaritada"
-                src="https://www.google.com/maps?q=39.802083,68.390833&z=16&hl=uz&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3056.234!2d68.390833!3d39.802083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38b3400d77f88421%3A0x8ac1f30d075841b1!2sBaxmal%20tumani%20ixtisoslashtirilgan%20maktabi!5e0!3m2!1suz!2s!4v1700000000000!5m2!1suz!2s"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-72 w-full border-0"
