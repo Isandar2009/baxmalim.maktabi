@@ -14,8 +14,11 @@ export const NAV = [
   { label: "Biz haqimizda", href: "#biz-haqimizda" },
   { label: "Yo'nalishlar", href: "#yonalishlar" },
   { label: "Statistika", href: "#statistika" },
+  { label: "Jamoa", href: "#jamoa" },
+  { label: "Yutuqlar", href: "#yutuqlar" },
   { label: "Yangiliklar", href: "#yangiliklar" },
   { label: "Qabul", href: "#qabul" },
+  { label: "FAQ", href: "#faq" },
   { label: "Aloqa", href: "#aloqa" },
 ];
 
@@ -39,24 +42,32 @@ export const NEWS = [
     tag: "Olimpiada",
     title: "Fizika fanidan viloyat olimpiadasida 3 nafar o'quvchimiz g'olib bo'ldi",
     text: "Aniq fanlar yo'nalishi o'quvchilari nazariy va amaliy bosqichlarda yuqori natijalarni qo'lga kiritdi.",
+    fullText: "Maktabimizning aniq fanlar yo'nalishida tahsil olayotgan o'quvchilari fizika fanidan o'tkazilgan viloyat olimpiadasida muvaffaqiyatli ishtirok etdi. Nazariy savollar va amaliy masalalardan iborat bosqichlarda uch nafar o'quvchi sovrinli natijalarni qayd etdi. Ushbu matn namuna sifatida joylashtirilgan; g'oliblar ismi va yakuniy natijalar maktab tomonidan tasdiqlangach yangilanadi.",
+    image: "robotics",
   },
   {
     date: "5-sentabr, 2026",
     tag: "Sertifikat",
     title: "Xalqaro sertifikat egalari soni 37 nafarga yetdi",
     text: "O'quvchilarimiz xalqaro imtihonlarda muvaffaqiyatli natija ko'rsatib, sertifikatlarni qo'lga kiritdi.",
+    fullText: "Xorijiy til va fan yo'nalishlaridagi xalqaro imtihonlarda yuqori natija ko'rsatgan o'quvchilar soni 37 nafarga yetdi. Maktab jamoasi sertifikat egalari bilan uchrashuv o'tkazib, ularning tayyorgarlik tajribasini boshqa o'quvchilar bilan bo'lishdi. Ushbu batafsil matn namuna bo'lib, rasmiy ma'lumot bilan almashtiriladi.",
+    image: "library",
   },
   {
     date: "28-avgust, 2026",
     tag: "Laboratoriya",
     title: "Kimyo va biologiya laboratoriyalari yangi jihozlar bilan boyitildi",
     text: "Amaliy tajribalar uchun zamonaviy mikroskoplar va reagentlar to'plami o'rnatildi.",
+    fullText: "Kimyo va biologiya fanlaridan amaliy mashg'ulotlarni yanada samarali tashkil etish maqsadida laboratoriya jihozlari yangilandi. O'quvchilar mikroskopik kuzatishlar, xavfsiz tajribalar va kichik tadqiqot loyihalarini bajarish imkoniga ega bo'ldi. Ushbu maqola matni namuna sifatida berilgan.",
+    image: "lab",
   },
   {
     date: "15-avgust, 2026",
     tag: "E'lon",
     title: "Yangi o'quv yiliga qabul suhbatlari jadvali e'lon qilindi",
     text: "6–10-sinflar uchun kirish sinovlari va suhbat bosqichlari bo'yicha to'liq ma'lumot.",
+    fullText: "Yangi o'quv yili uchun qabul jarayoni ariza topshirish, fanlardan kirish sinovi va suhbat bosqichlarini o'z ichiga oladi. Aniq sana, talab qilinadigan hujjatlar va sinov vaqtlari maktabning rasmiy e'loni orqali bildiriladi. Ushbu maqola matni namuna sifatida joylashtirilgan.",
+    image: "school",
   },
 ];
 

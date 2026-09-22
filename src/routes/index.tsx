@@ -7,6 +7,9 @@ import { About } from "@/components/site/About";
 import { Facilities } from "@/components/site/Facilities";
 import { News } from "@/components/site/News";
 import { Admission } from "@/components/site/Admission";
+import { Team } from "@/components/site/Team";
+import { Achievements } from "@/components/site/Achievements";
+import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 
@@ -37,9 +40,12 @@ function Index() {
         <Stats />
         <Specializations />
         <About />
+        <Team />
         <Facilities />
+        <Achievements />
         <News />
         <Admission />
+        <Faq />
         <Contact />
       </main>
       <Footer />
