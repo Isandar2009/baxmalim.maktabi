@@ -45,9 +45,9 @@ export function Contact() {
 
               <div className="mt-6 flex gap-3">
                 {[
-                  { icon: Send, label: "Telegram", href: "https://t.me/" },
-                  { icon: Instagram, label: "Instagram", href: "https://instagram.com/" },
-                  { icon: Youtube, label: "YouTube", href: "https://youtube.com/" },
+                  { icon: Send, label: "Telegram", href: "https://t.me/bakhmal_im" },
+                  { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/baxmal.im/" },
+                  { icon: Youtube, label: "YouTube", href: "https://www.youtube.com/@Baxmal_IM" },
                 ].map((s) => (
                   <a
                     key={s.label}
