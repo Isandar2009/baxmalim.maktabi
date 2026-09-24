@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Atom, FlaskConical, Check } from "lucide-react";
+import { AnimatedHeading, Parallax, Stagger, StaggerItem, TiltCard } from "./motion";
 
 const DIRECTIONS = [
   {
@@ -32,25 +33,28 @@ export function Specializations() {
   const [active, setActive] = useState(DIRECTIONS[0]!.id);
 
   return (
-    <section id="yonalishlar" className="section-pad">
+    <section id="yonalishlar" className="section-pad relative">
+      <Parallax speed={70} className="pointer-events-none absolute top-10 left-4 opacity-10"><Atom className="size-32 text-accent" /></Parallax>
+      <Parallax speed={-60} className="pointer-events-none absolute right-6 bottom-10 opacity-10"><FlaskConical className="size-28 text-accent" /></Parallax>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold tracking-widest text-accent uppercase">
           O'quv yo'nalishlari
         </p>
-        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Ixtisoslashtirilgan yo'nalishlar</h2>
+        <AnimatedHeading text="Ixtisoslashtirilgan yo'nalishlar" className="mt-3 text-3xl font-bold sm:text-4xl" />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <Stagger className="mt-10 grid gap-6 lg:grid-cols-2" delay={0.2}>
           {DIRECTIONS.map((d) => {
             const isActive = active === d.id;
             return (
+              <StaggerItem key={d.id} from={d.id === "aniq" ? "left" : "right"}>
+              <TiltCard className="h-full">
               <button
-                key={d.id}
                 type="button"
                 onMouseEnter={() => setActive(d.id)}
                 onFocus={() => setActive(d.id)}
                 onClick={() => setActive(d.id)}
                 aria-pressed={isActive}
-                className={`card-lift rounded-3xl border p-7 text-left sm:p-9 ${
+                className={`h-full w-full rounded-3xl transition-shadow hover:shadow-xl border p-7 text-left sm:p-9 ${
                   isActive
                     ? "border-accent/40 bg-card ring-2 ring-accent/25"
                     : "border-border bg-card"
@@ -74,9 +78,11 @@ export function Specializations() {
                   ))}
                 </ul>
               </button>
+              </TiltCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

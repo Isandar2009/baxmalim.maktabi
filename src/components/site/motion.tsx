@@ -1,0 +1,168 @@
+import { useRef, type ReactNode, type MouseEvent } from "react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "framer-motion";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const VIEWPORT = { once: true, amount: 0.15 } as const;
+
+export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, scale: 0.96, y: 40 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 0.8, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function AnimatedHeading({
+  text,
+  className,
+  as = "h2",
+}: {
+  text: string;
+  className?: string;
+  as?: "h1" | "h2";
+}) {
+  const Tag = as === "h1" ? motion.h1 : motion.h2;
+  const words = text.split(" ");
+  return (
+    <Tag
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEWPORT}
+      transition={{ staggerChildren: 0.07 }}
+      aria-label={text}
+    >
+      {words.map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-1 align-bottom" aria-hidden>
+          <motion.span
+            className="inline-block"
+            variants={{
+              hidden: { y: "110%", opacity: 0, rotate: 4 },
+              show: { y: 0, opacity: 1, rotate: 0, transition: { duration: 0.6, ease: EASE } },
+            }}
+          >
+            {w}
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+const itemVariants: Record<"up" | "left" | "right", Variants> = {
+  up: {
+    hidden: { opacity: 0, y: 50, scale: 0.95 },
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } },
+  },
+  left: {
+    hidden: { opacity: 0, x: -60, rotate: -2 },
+    show: { opacity: 1, x: 0, rotate: 0, transition: { duration: 0.7, ease: EASE } },
+  },
+  right: {
+    hidden: { opacity: 0, x: 60, rotate: 2 },
+    show: { opacity: 1, x: 0, rotate: 0, transition: { duration: 0.7, ease: EASE } },
+  },
+};
+
+export function Stagger({
+  children,
+  className,
+  delay = 0.12,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEWPORT}
+      transition={{ staggerChildren: delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className,
+  from = "up",
+}: {
+  children: ReactNode;
+  className?: string;
+  from?: "up" | "left" | "right";
+}) {
+  return (
+    <motion.div className={className} variants={itemVariants[from]!}>
+      {children}
+    </motion.div>
+  );
+}
+
+export function TiltCard({ children, className }: { children: ReactNode; className?: string }) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 200, damping: 20 });
+  const sry = useSpring(ry, { stiffness: 200, damping: 20 });
+
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * 10);
+    rx.set(-py * 10);
+  };
+  const reset = () => {
+    rx.set(0);
+    ry.set(0);
+  };
+
+  return (
+    <motion.div
+      className={className}
+      style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
+      onMouseMove={onMove}
+      onMouseLeave={reset}
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function Parallax({
+  children,
+  className,
+  speed = 60,
+}: {
+  children: ReactNode;
+  className?: string;
+  speed?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [speed, -speed]);
+  return (
+    <motion.div ref={ref} className={className} style={{ y }}>
+      {children}
+    </motion.div>
+  );
+}

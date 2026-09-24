@@ -1,4 +1,5 @@
 import { ClipboardList, FileCheck2, MessagesSquare, PartyPopper } from "lucide-react";
+import { AnimatedHeading, Stagger, StaggerItem, TiltCard } from "./motion";
 
 const STEPS = [
   {
@@ -29,24 +30,23 @@ export function Admission() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="surface-navy overflow-hidden rounded-3xl p-8 sm:p-12">
           <p className="text-sm font-semibold tracking-widest text-emerald-soft uppercase">Qabul</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Qabul shartlari va bosqichlari</h2>
+          <AnimatedHeading text="Qabul shartlari va bosqichlari" className="mt-3 text-3xl font-bold sm:text-4xl" />
           <p className="mt-4 max-w-2xl text-white/75">
             Aniq fanlar (Matematika, Fizika) va Tabiiy fanlar (Kimyo, Biologiya) yo'nalishlariga
             iqtidorli o'quvchilar tanlov asosida qabul qilinadi.
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
+              <StaggerItem key={s.title}><TiltCard
+                className="h-full rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
               >
                 <s.icon className="size-6 text-emerald-soft" />
                 <h3 className="mt-4 font-semibold">{s.title}</h3>
                 <p className="mt-1.5 text-sm text-white/70">{s.text}</p>
-              </div>
+              </TiltCard></StaggerItem>
             ))}
-          </div>
+          </Stagger>
 
           <a
             href="#aloqa"

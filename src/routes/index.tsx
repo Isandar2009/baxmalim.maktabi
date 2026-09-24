@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Stats } from "@/components/site/Stats";
@@ -12,6 +13,7 @@ import { Achievements } from "@/components/site/Achievements";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { Reveal } from "@/components/site/motion";
 
 const title = "Baxmal tumani ixtisoslashtirilgan maktabi";
 const description =
@@ -32,23 +34,28 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const sections = [Specializations, About, Team, Facilities, News, Admission, Faq, Contact];
   return (
-    <div className="min-h-screen scroll-smooth bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <Specializations />
-        <About />
-        <Team />
-        <Facilities />
-        <Achievements />
-        <News />
-        <Admission />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen scroll-smooth overflow-x-clip bg-background">
+        <Header />
+        <main>
+          <Hero />
+          <Stats />
+          {sections.slice(0, 4).map((S, i) => (
+            <Reveal key={i}>
+              <S />
+            </Reveal>
+          ))}
+          <Achievements />
+          {sections.slice(4).map((S, i) => (
+            <Reveal key={i + 4}>
+              <S />
+            </Reveal>
+          ))}
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

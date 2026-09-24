@@ -1,6 +1,7 @@
 import { Award, CalendarCheck, Users, ArrowRight, Trophy } from "lucide-react";
 import heroImg from "@/assets/hero-school.jpg";
 import { SCHOOL } from "./data";
+import { AnimatedHeading, Stagger, StaggerItem, TiltCard } from "./motion";
 
 const highlights = [
   { icon: CalendarCheck, title: "2022-yilda tashkil etilgan", text: "Yosh, ammo tez rivojlanayotgan ixtisoslashtirilgan maktab." },
@@ -24,9 +25,7 @@ export function Hero() {
           Jizzax viloyati, Baxmal tumani
         </span>
 
-        <h1 className="mt-6 max-w-4xl text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl">
-          {SCHOOL.name}
-        </h1>
+        <AnimatedHeading as="h1" text={SCHOOL.name} className="mt-6 max-w-4xl text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl" />
         <p className="mt-5 max-w-2xl text-lg text-white/80 sm:text-xl">{SCHOOL.tagline}</p>
 
         <div className="mt-9 flex flex-wrap gap-3">
@@ -44,18 +43,17 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" delay={0.15}>
           {highlights.map((h) => (
-            <div
-              key={h.title}
-              className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md transition-colors hover:bg-white/15"
+            <StaggerItem key={h.title}><TiltCard
+              className="h-full rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md transition-colors hover:bg-white/15"
             >
               <h.icon className="size-6 text-emerald-soft" />
               <h3 className="mt-4 text-base font-semibold">{h.title}</h3>
               <p className="mt-1.5 text-sm text-white/70">{h.text}</p>
-            </div>
+            </TiltCard></StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { CircleHelp } from "lucide-react";
+import { AnimatedHeading, Stagger, StaggerItem, TiltCard } from "./motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const FAQS = [
@@ -17,7 +18,7 @@ export function Faq() {
         <div>
           <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground"><CircleHelp className="size-6" /></span>
           <p className="mt-6 text-sm font-semibold tracking-widest text-accent uppercase">Savol-javob</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Tez-tez beriladigan savollar</h2>
+          <AnimatedHeading text="Tez-tez beriladigan savollar" className="mt-3 text-3xl font-bold sm:text-4xl" />
           <p className="mt-4 text-sm leading-7 text-muted-foreground">Qabul jarayoni, ta'lim yo'nalishlari va maktab hayoti bo'yicha qisqa javoblar.</p>
         </div>
         <Accordion type="single" collapsible className="border-t border-border">
