@@ -2,7 +2,9 @@ import { useState } from "react";
 import { FlaskConical, Bot, MonitorSmartphone, BookOpen, Dumbbell } from "lucide-react";
 import labImg from "@/assets/lab.jpg";
 import roboticsImg from "@/assets/robotics.jpg";
-import libraryImg from "@/assets/library.jpg";
+import lib1 from "@/assets/lib-1.png.asset.json";
+import lib2 from "@/assets/lib-2.webp.asset.json";
+import lib3 from "@/assets/lib-3.webp.asset.json";
 import sport2 from "@/assets/sport-2.png.asset.json";
 import sport3 from "@/assets/sport-3.png.asset.json";
 import sport4 from "@/assets/sport-4.png.asset.json";
@@ -38,7 +40,8 @@ const ITEMS = [
     icon: BookOpen,
     title: "Kutubxona",
     text: "Fan olimpiadalariga tayyorgarlik uchun boy adabiyotlar fondi va mustaqil ish zonalari.",
-    image: libraryImg,
+    image: lib1.url,
+    gallery: [lib2.url, lib3.url],
   },
   {
     id: "sport",
