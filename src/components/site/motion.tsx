@@ -110,7 +110,7 @@ export function StaggerItem({
   from?: "up" | "left" | "right";
 }) {
   return (
-    <motion.div className={className} variants={itemVariants[from]}>
+    <motion.div className={className} variants={itemVariants[from]!}>
       {children}
     </motion.div>
   );
