@@ -1,4 +1,5 @@
 import { Target, Trophy, Sparkles } from "lucide-react";
+import { AnimatedHeading, Stagger, StaggerItem, TiltCard } from "./motion";
 import { TIMELINE } from "./data";
 
 export function About() {
@@ -9,7 +10,7 @@ export function About() {
           <p className="text-sm font-semibold tracking-widest text-accent uppercase">
             Biz haqimizda
           </p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">2022-yildan buyon rivojlanish yo'li</h2>
+          <AnimatedHeading text="2022-yildan buyon rivojlanish yo'li" className="mt-3 text-3xl font-bold sm:text-4xl" />
           <p className="mt-5 text-muted-foreground">
             Maktabimiz 2022-yilda tashkil etilgan bo'lib, qisqa vaqt ichida respublikaning asosiy
             186 ta ixtisoslashtirilgan maktablari ichida 24-o'rinni egalladi.
@@ -41,15 +42,15 @@ export function About() {
           </div>
         </div>
 
-        <ol className="relative space-y-6 border-l border-border pl-7">
+        <Stagger className="relative space-y-6 border-l border-border pl-7">
           {TIMELINE.map((t) => (
-            <li key={t.year} className="relative">
+            <StaggerItem key={t.year} from="right" className="relative">
               <span className="absolute top-1.5 -left-[2.19rem] size-3 rounded-full bg-accent ring-4 ring-secondary" />
               <p className="font-display text-lg font-bold">{t.year}</p>
               <p className="mt-1 text-sm text-muted-foreground">{t.text}</p>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </Stagger>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { GraduationCap, Users } from "lucide-react";
 import { STUDENT_STATS, TEACHER_STATS } from "./data";
+import { AnimatedHeading, Parallax, Stagger, StaggerItem, TiltCard } from "./motion";
 
 function StatCard({
   title,
@@ -13,7 +14,7 @@ function StatCard({
   items: { value: string; label: string }[];
 }) {
   return (
-    <div className="card-lift rounded-3xl border border-border bg-card p-6 sm:p-8">
+    <TiltCard className="h-full rounded-3xl border border-border bg-card p-6 shadow-sm hover:shadow-xl sm:p-8">
       <div className="flex items-center gap-4">
         <span className="surface-navy flex size-12 items-center justify-center rounded-2xl">
           <Icon className="size-6" />
@@ -24,9 +25,9 @@ function StatCard({
         </div>
       </div>
 
-      <div className="mt-7 grid grid-cols-2 gap-4">
+      <Stagger className="mt-7 grid grid-cols-2 gap-4" delay={0.08}>
         {items.map((item, i) => (
-          <div
+          <StaggerItem
             key={item.label}
             className={
               i === 0
@@ -36,38 +37,35 @@ function StatCard({
           >
             <p className="font-display text-3xl font-bold sm:text-4xl">{item.value}</p>
             <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">{item.label}</p>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
-    </div>
+      </Stagger>
+    </TiltCard>
   );
 }
 
 export function Stats() {
   return (
-    <section id="statistika" className="section-pad bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="statistika" className="section-pad relative overflow-hidden bg-secondary/40">
+      <Parallax speed={80} className="pointer-events-none absolute -top-10 right-6 opacity-10">
+        <GraduationCap className="size-40 text-accent" />
+      </Parallax>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold tracking-widest text-accent uppercase">Statistika</p>
-        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Maktab ko'rsatkichlari</h2>
+        <AnimatedHeading text="Maktab ko'rsatkichlari" className="mt-3 text-3xl font-bold sm:text-4xl" />
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Pedagoglar va o'quvchilarimizning tasdiqlangan natijalari — sertifikatlar, toifalar va
           bitiruvchilar bo'yicha aniq raqamlar.
         </p>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <StatCard
-            title="Pedagoglar"
-            subtitle="Malaka va sertifikatlar bo'yicha"
-            icon={Users}
-            items={TEACHER_STATS}
-          />
-          <StatCard
-            title="O'quvchilar"
-            subtitle="Natijalar va sertifikatlar bo'yicha"
-            icon={GraduationCap}
-            items={STUDENT_STATS}
-          />
-        </div>
+        <Stagger className="mt-10 grid gap-6 lg:grid-cols-2" delay={0.18}>
+          <StaggerItem from="left">
+            <StatCard title="Pedagoglar" subtitle="Malaka va sertifikatlar bo'yicha" icon={Users} items={TEACHER_STATS} />
+          </StaggerItem>
+          <StaggerItem from="right">
+            <StatCard title="O'quvchilar" subtitle="Natijalar va sertifikatlar bo'yicha" icon={GraduationCap} items={STUDENT_STATS} />
+          </StaggerItem>
+        </Stagger>
       </div>
     </section>
   );
