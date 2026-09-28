@@ -6,3 +6,5 @@
 - [x] Add detailed news dialogs with images
 - [x] Replace generic social destinations with verified official profiles
 - [x] Verify desktop and mobile interactions
+
+- [ ] Murojaat formasi yuborilganda xabar Telegramga kelsin (bot ulash + qabul qiluvchi akkaunt kutilmoqda)
