@@ -38,8 +38,14 @@
   --color-emerald-soft: var(--emerald-soft);
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 18px 45px -22px oklch(0.24 0.06 258 / 0.35);
-  --shadow-lift: 0 28px 60px -24px oklch(0.24 0.06 258 / 0.45);
+  --shadow-card:
+    0 18px 40px -22px oklch(0.24 0.06 258 / 0.3),
+    inset 0 2px 4px oklch(1 0 0 / 0.55),
+    inset 0 -5px 10px oklch(0.24 0.06 258 / 0.07);
+  --shadow-lift:
+    0 28px 55px -24px oklch(0.24 0.06 258 / 0.4),
+    inset 0 3px 6px oklch(1 0 0 / 0.6),
+    inset 0 -7px 14px oklch(0.24 0.06 258 / 0.09);
 }
 
 :root {
@@ -93,6 +99,14 @@
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  .rounded-3xl.border,
+  .rounded-2xl.border {
+    box-shadow:
+      0 14px 32px -20px oklch(0.24 0.06 258 / 0.25),
+      inset 0 2px 4px oklch(1 0 0 / 0.5),
+      inset 0 -4px 9px oklch(0.24 0.06 258 / 0.06);
   }
 
   body {
