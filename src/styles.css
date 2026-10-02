@@ -152,3 +152,10 @@
     padding-block: 6.5rem;
   }
 }
+
+/* Glassmorphism for light cards */
+.bg-card.border:is(.rounded-2xl, .rounded-3xl) {
+  background-color: color-mix(in oklch, var(--card) 68%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-color: color-mix(in oklch, var(--card) 70%, var(--border));
+}
