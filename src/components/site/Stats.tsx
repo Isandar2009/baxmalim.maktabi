@@ -33,7 +33,7 @@ function StatCard({
             className={i === 0 ? "stat-glass col-span-2 rounded-2xl p-5" : "stat-glass rounded-2xl p-4"}
           >
             <p className="font-display text-3xl font-bold sm:text-4xl">
-              <CountUp value={item.value} className="text-gradient-emerald" />
+              <CountUp value={item.value} className="text-gradient-vivid" />
             </p>
             <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">{item.label}</p>
           </StaggerItem>

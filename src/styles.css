@@ -194,3 +194,38 @@ section.bg-secondary\/40 { background-color: transparent; }
   border-color: oklch(0.76 0.17 162 / 0.55);
   box-shadow: 0 0 0 1px oklch(0.76 0.17 162 / 0.25), 0 0 45px -10px oklch(0.76 0.17 162 / 0.55), 0 0 60px -20px oklch(0.8 0.13 210 / 0.5);
 }
+
+/* Vibrant midnight theme */
+:root {
+  --indigo-glow: oklch(0.55 0.2 275);
+  --gradient-vivid: linear-gradient(90deg, oklch(0.8 0.17 162), oklch(0.86 0.12 180), oklch(0.8 0.14 215));
+}
+body {
+  background-color: oklch(0.13 0.03 265);
+  background-image:
+    radial-gradient(40rem 30rem at 10% -5%, oklch(0.76 0.17 162 / 0.16), transparent 70%),
+    radial-gradient(36rem 28rem at 95% 20%, oklch(0.8 0.13 210 / 0.14), transparent 70%),
+    radial-gradient(44rem 34rem at 50% 100%, oklch(0.55 0.2 275 / 0.22), transparent 70%),
+    linear-gradient(160deg, oklch(0.13 0.03 265), oklch(0.2 0.04 262) 50%, oklch(0.22 0.09 275));
+}
+.bg-background { background-color: transparent !important; }
+:is(.bg-card, .bg-secondary\/40, .bg-white\/10):is(.rounded-xl, .rounded-2xl, .rounded-3xl),
+.stat-glass {
+  border: 1px solid oklch(0.7 0.17 162 / 0.3);
+}
+:is(.bg-card, .bg-white\/10, .bg-secondary):is(.rounded-xl, .rounded-2xl, .rounded-3xl):hover,
+.stat-glass:hover {
+  border-color: oklch(0.8 0.13 210 / 0.55);
+  box-shadow: 0 0 30px oklch(0.7 0.17 162 / 0.25), 0 0 60px -20px oklch(0.8 0.13 210 / 0.45);
+}
+.text-gradient-vivid {
+  background-image: var(--gradient-vivid);
+  background-clip: text;
+  color: transparent;
+}
+.glow-badge {
+  background: oklch(0.7 0.17 162 / 0.2) !important;
+  color: oklch(0.85 0.13 165) !important;
+  border: 1px solid oklch(0.7 0.17 162 / 0.4) !important;
+  box-shadow: 0 0 22px -4px oklch(0.76 0.17 162 / 0.7) !important;
+}
