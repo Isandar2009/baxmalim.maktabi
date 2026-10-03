@@ -13,7 +13,7 @@ import { Achievements } from "@/components/site/Achievements";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { Reveal } from "@/components/site/motion";
+import { AmbientGlow, Reveal } from "@/components/site/motion";
 
 const title = "Baxmal tumani ixtisoslashtirilgan maktabi";
 const description =
@@ -37,7 +37,9 @@ function Index() {
   const sections = [Specializations, About, Team, Facilities, News, Admission, Faq, Contact];
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen scroll-smooth overflow-x-clip bg-background">
+      <div className="relative min-h-screen scroll-smooth overflow-x-clip bg-background">
+        <AmbientGlow />
+        <div className="relative">
         <Header />
         <main>
           <Hero />
@@ -55,6 +57,7 @@ function Index() {
           ))}
         </main>
         <Footer />
+        </div>
       </div>
     </MotionConfig>
   );

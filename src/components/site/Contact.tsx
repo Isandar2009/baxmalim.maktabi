@@ -9,7 +9,7 @@ export function Contact() {
   return (
     <section id="aloqa" className="section-pad bg-secondary/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold tracking-widest text-accent uppercase">Aloqa</p>
+        <p className="glow-badge text-xs font-semibold tracking-widest text-accent uppercase">Aloqa</p>
         <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Biz bilan bog'laning</h2>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">

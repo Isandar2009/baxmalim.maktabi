@@ -10,7 +10,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/60 backdrop-blur-2xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#bosh-sahifa" className="flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground p-1 shadow-[0_0_20px_-4px_var(--accent)]">
             <img
               src={logoAsset.url}
               alt="Baxmal tumani ixtisoslashtirilgan maktabi logotipi"
@@ -37,7 +37,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="#qabul"
-            className="hidden items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-card transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-card transition-transform hover:-translate-y-0.5 sm:inline-flex whitespace-nowrap"
           >
             Qabul portaliga o'tish
             <ArrowUpRight className="size-4" />

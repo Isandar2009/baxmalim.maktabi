@@ -13,7 +13,7 @@ export function Team() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold tracking-widest text-accent uppercase">Bizning jamoa</p>
+            <p className="glow-badge text-xs font-semibold tracking-widest text-accent uppercase">Bizning jamoa</p>
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Rahbariyat va O'qituvchilar</h2>
           </div>
           <span className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground">Namuna ma'lumotlar</span>

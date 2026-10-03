@@ -59,7 +59,7 @@ export function Facilities() {
   return (
     <section id="imkoniyatlar" className="section-pad">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold tracking-widest text-accent uppercase">
+        <p className="glow-badge text-xs font-semibold tracking-widest text-accent uppercase">
           Infratuzilma va maktab hayoti
         </p>
         <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Sharoit va imkoniyatlar</h2>

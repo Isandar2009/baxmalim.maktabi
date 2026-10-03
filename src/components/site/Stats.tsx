@@ -16,7 +16,7 @@ function StatCard({
   return (
     <TiltCard className="h-full rounded-3xl border border-border bg-card p-6 shadow-sm hover:shadow-xl sm:p-8">
       <div className="flex items-center gap-4">
-        <span className="surface-navy flex size-12 items-center justify-center rounded-2xl">
+        <span className="flex size-12 items-center justify-center rounded-full bg-accent/15 text-accent ring-1 ring-accent/40 shadow-[0_0_24px_-4px_var(--accent)]">
           <Icon className="size-6" />
         </span>
         <div>
@@ -25,13 +25,13 @@ function StatCard({
         </div>
       </div>
 
-      <Stagger className="mt-7 grid grid-cols-2 gap-4" delay={0.08}>
+      <Stagger className="mt-7 grid grid-cols-2 gap-3" delay={0.08}>
         {items.map((item, i) => (
           <StaggerItem
             key={item.label}
             className={
               i === 0
-                ? "rounded-2xl bg-accent/10 p-4 ring-1 ring-accent/25"
+                ? "col-span-2 rounded-2xl bg-accent/10 p-5 ring-1 ring-accent/30 shadow-[0_0_40px_-12px_var(--accent)]"
                 : "rounded-2xl bg-secondary p-4"
             }
           >
@@ -51,7 +51,7 @@ export function Stats() {
         <GraduationCap className="size-40 text-accent" />
       </Parallax>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold tracking-widest text-accent uppercase">Statistika</p>
+        <p className="glow-badge text-xs font-semibold tracking-widest text-accent uppercase">Statistika</p>
         <AnimatedHeading text="Maktab ko'rsatkichlari" className="mt-3 text-3xl font-bold sm:text-4xl" />
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Pedagoglar va o'quvchilarimizning tasdiqlangan natijalari — sertifikatlar, toifalar va

@@ -37,7 +37,7 @@ export function Specializations() {
       <Parallax speed={70} className="pointer-events-none absolute top-10 left-4 opacity-10"><Atom className="size-32 text-accent" /></Parallax>
       <Parallax speed={-60} className="pointer-events-none absolute right-6 bottom-10 opacity-10"><FlaskConical className="size-28 text-accent" /></Parallax>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold tracking-widest text-accent uppercase">
+        <p className="glow-badge text-xs font-semibold tracking-widest text-accent uppercase">
           O'quv yo'nalishlari
         </p>
         <AnimatedHeading text="Ixtisoslashtirilgan yo'nalishlar" className="mt-3 text-3xl font-bold sm:text-4xl" />
@@ -61,8 +61,8 @@ export function Specializations() {
                 }`}
               >
                 <span
-                  className={`flex size-14 items-center justify-center rounded-2xl ${
-                    isActive ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground"
+                  className={`flex size-14 items-center justify-center rounded-full ${
+                    isActive ? "bg-accent text-accent-foreground shadow-[0_0_30px_-4px_var(--accent)]" : "bg-accent/10 text-accent ring-1 ring-accent/30"
                   }`}
                 >
                   <d.icon className="size-7" />

@@ -7,7 +7,7 @@ export function About() {
     <section id="biz-haqimizda" className="section-pad bg-secondary/40">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div>
-          <p className="text-sm font-semibold tracking-widest text-accent uppercase">
+          <p className="glow-badge text-xs font-semibold tracking-widest text-accent uppercase">
             Biz haqimizda
           </p>
           <AnimatedHeading text="2022-yildan buyon rivojlanish yo'li" className="mt-3 text-3xl font-bold sm:text-4xl" />

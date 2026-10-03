@@ -166,3 +166,17 @@ export function Parallax({
     </motion.div>
   );
 }
+
+export function AmbientGlow() {
+  const { scrollYProgress } = useScroll();
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -400]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, 300]);
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
+      <motion.div style={{ y: y1 }} animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -top-40 -left-32 size-[36rem] rounded-full bg-accent/15 blur-[120px]" />
+      <motion.div style={{ y: y2 }} animate={{ scale: [1.1, 1, 1.1] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/3 -right-40 size-[32rem] rounded-full bg-[var(--cyan)]/15 blur-[120px]" />
+    </div>
+  );
+}
