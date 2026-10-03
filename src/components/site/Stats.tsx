@@ -1,6 +1,7 @@
 import { GraduationCap, Users } from "lucide-react";
 import { STUDENT_STATS, TEACHER_STATS } from "./data";
 import { AnimatedHeading, Parallax, Stagger, StaggerItem, TiltCard } from "./motion";
+import { CountUp } from "./CountUp";
 
 function StatCard({
   title,
@@ -14,7 +15,7 @@ function StatCard({
   items: { value: string; label: string }[];
 }) {
   return (
-    <TiltCard className="h-full rounded-3xl border border-border bg-card p-6 shadow-sm hover:shadow-xl sm:p-8">
+    <TiltCard className="stat-glass h-full rounded-3xl p-6 sm:p-8">
       <div className="flex items-center gap-4">
         <span className="flex size-12 items-center justify-center rounded-full bg-accent/15 text-accent ring-1 ring-accent/40 shadow-[0_0_24px_-4px_var(--accent)]">
           <Icon className="size-6" />
@@ -29,13 +30,11 @@ function StatCard({
         {items.map((item, i) => (
           <StaggerItem
             key={item.label}
-            className={
-              i === 0
-                ? "col-span-2 rounded-2xl bg-accent/10 p-5 ring-1 ring-accent/30 shadow-[0_0_40px_-12px_var(--accent)]"
-                : "rounded-2xl bg-secondary p-4"
-            }
+            className={i === 0 ? "stat-glass col-span-2 rounded-2xl p-5" : "stat-glass rounded-2xl p-4"}
           >
-            <p className="font-display text-3xl font-bold sm:text-4xl">{item.value}</p>
+            <p className="font-display text-3xl font-bold sm:text-4xl">
+              <CountUp value={item.value} className="text-gradient-emerald" />
+            </p>
             <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">{item.label}</p>
           </StaggerItem>
         ))}
@@ -47,6 +46,12 @@ function StatCard({
 export function Stats() {
   return (
     <section id="statistika" className="section-pad relative overflow-hidden bg-secondary/40">
+      <Parallax speed={120} className="pointer-events-none absolute -top-20 -left-24">
+        <div className="glow-sphere-emerald size-[28rem]" />
+      </Parallax>
+      <Parallax speed={-100} className="pointer-events-none absolute -right-24 bottom-0">
+        <div className="glow-sphere-cyan size-[26rem]" />
+      </Parallax>
       <Parallax speed={80} className="pointer-events-none absolute -top-10 right-6 opacity-10">
         <GraduationCap className="size-40 text-accent" />
       </Parallax>
