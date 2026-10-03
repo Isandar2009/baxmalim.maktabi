@@ -37,7 +37,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="#qabul"
-            className="hidden items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-card transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-card transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             Qabul portaliga o'tish
             <ArrowUpRight className="size-4" />

@@ -29,7 +29,7 @@ export function Admission() {
     <section id="qabul" className="section-pad">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="surface-navy overflow-hidden rounded-3xl p-8 sm:p-12">
-          <p className="text-sm font-semibold tracking-widest text-emerald-soft uppercase">Qabul</p>
+          <p className="glow-badge text-xs font-semibold tracking-widest text-emerald-soft uppercase">Qabul</p>
           <AnimatedHeading text="Qabul shartlari va bosqichlari" className="mt-3 text-3xl font-bold sm:text-4xl" />
           <p className="mt-4 max-w-2xl text-white/75">
             Aniq fanlar (Matematika, Fizika) va Tabiiy fanlar (Kimyo, Biologiya) yo'nalishlariga
@@ -50,7 +50,7 @@ export function Admission() {
 
           <a
             href="#aloqa"
-            className="mt-9 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+            className="mt-9 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 shadow-[0_0_30px_-6px_var(--accent)] text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
           >
             Qabul bo'yicha murojaat qoldirish
           </a>

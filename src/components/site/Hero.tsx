@@ -31,13 +31,13 @@ export function Hero() {
         <div className="mt-9 flex flex-wrap gap-3">
           <a
             href="#biz-haqimizda"
-            className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 shadow-[0_0_30px_-6px_var(--accent)] text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
           >
             Maktab haqida <ArrowRight className="size-4" />
           </a>
           <a
             href="#qabul"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
           >
             Qabul shartlari
           </a>

@@ -39,7 +39,7 @@ export function Achievements() {
       <Parallax speed={90} className="pointer-events-none absolute top-8 right-10 opacity-10"><Trophy className="size-44" /></Parallax>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold tracking-widest text-emerald-soft uppercase">Faxrimiz</p>
+          <p className="glow-badge text-xs font-semibold tracking-widest text-emerald-soft uppercase">Faxrimiz</p>
           <AnimatedHeading text="Yutuqlarimiz" className="mt-3 text-3xl font-bold sm:text-4xl" />
           <p className="mt-4 text-sm text-white/70">Olimpiada g'oliblari va faol sertifikat sohiblari. Hozirgi kartalar namuna ma'lumotlardan iborat.</p>
         </div>
