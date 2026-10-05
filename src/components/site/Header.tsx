@@ -7,10 +7,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-navy text-navy-foreground shadow-md">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-card/80 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#bosh-sahifa" className="flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground p-1 shadow-[0_0_20px_-4px_var(--accent)]">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card p-1 ring-1 ring-border shadow-[0_0_20px_-4px_var(--accent)]">
             <img
               src={logoAsset.url}
               alt="Baxmal tumani ixtisoslashtirilgan maktabi logotipi"
@@ -27,7 +27,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-2 py-2 text-xs font-medium text-navy-foreground/75 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground"
+              className="rounded-lg px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               {item.label}
             </a>
@@ -37,7 +37,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="#qabul"
-            className="hidden items-center gap-2 rounded-full bg-navy-foreground px-4 py-2.5 text-sm font-semibold text-navy shadow-card transition-transform hover:-translate-y-0.5 sm:inline-flex whitespace-nowrap"
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-card transition-transform hover:-translate-y-0.5 sm:inline-flex whitespace-nowrap"
           >
             Qabul portaliga o'tish
             <ArrowUpRight className="size-4" />
@@ -46,7 +46,7 @@ export function Header() {
             type="button"
             aria-label="Menyu"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center rounded-xl border border-navy-foreground/20 xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-border xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -54,14 +54,14 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-navy-foreground/15 bg-navy px-4 pb-4 xl:hidden">
+        <div className="border-t border-border bg-background px-4 pb-4 xl:hidden">
           <nav className="grid gap-1 pt-3">
             {NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-navy-foreground/75 hover:bg-navy-foreground/10 hover:text-navy-foreground"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
               >
                 {item.label}
               </a>
@@ -69,7 +69,7 @@ export function Header() {
             <a
               href="#qabul"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy-foreground px-4 py-3 text-sm font-semibold text-navy"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground"
             >
               Qabul portaliga o'tish
               <ArrowUpRight className="size-4" />

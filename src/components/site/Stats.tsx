@@ -47,10 +47,10 @@ export function Stats() {
   return (
     <section id="statistika" className="section-pad relative overflow-hidden bg-secondary/40">
       <Parallax speed={120} className="pointer-events-none absolute -top-20 -left-24">
-        <div className="hidden glow-sphere-emerald size-[28rem]" />
+        <div className="glow-sphere-emerald size-[28rem]" />
       </Parallax>
       <Parallax speed={-100} className="pointer-events-none absolute -right-24 bottom-0">
-        <div className="hidden glow-sphere-cyan size-[26rem]" />
+        <div className="glow-sphere-cyan size-[26rem]" />
       </Parallax>
       <Parallax speed={80} className="pointer-events-none absolute -top-10 right-6 opacity-10">
         <GraduationCap className="size-40 text-accent" />
