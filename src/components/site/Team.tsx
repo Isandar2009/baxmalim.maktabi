@@ -1,4 +1,5 @@
-import { Award, BadgeCheck, UserRound } from "lucide-react";
+import { Award, BadgeCheck, Camera } from "lucide-react";
+import heroImg from "@/assets/hero-school.jpg";
 
 const TEAM = [
   { name: "Ism-familiya", role: "Maktab direktori", certification: "Rahbarlik sertifikati" },
@@ -21,10 +22,12 @@ export function Team() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((member, index) => (
             <article key={`${member.role}-${index}`} className="card-lift overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="flex aspect-[4/3] items-center justify-center bg-secondary">
-                <div className="flex size-24 items-center justify-center rounded-full border border-border bg-card text-muted-foreground">
-                  <UserRound className="size-11" />
-                </div>
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img src={heroImg} alt="" loading="lazy" className="size-full object-cover blur-[2px] scale-105" />
+                <div className="surface-navy absolute inset-0 opacity-80" />
+                <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-4 text-xs font-medium text-navy-foreground">
+                  <Camera className="size-4" /> Surat tez orada
+                </span>
               </div>
               <div className="p-5">
                 <p className="text-xs font-semibold text-accent">NAMUNA PROFIL</p>
