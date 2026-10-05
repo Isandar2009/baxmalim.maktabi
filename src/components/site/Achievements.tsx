@@ -9,8 +9,13 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import lab from "@/assets/lab.jpg";
+import library from "@/assets/library.jpg";
+import robotics from "@/assets/robotics.jpg";
+import hero from "@/assets/hero-school.jpg";
 import { AnimatedHeading, Parallax, Reveal, TiltCard } from "./motion";
 
+const PHOTOS = [robotics, lab, library, hero];
 const ACHIEVEMENTS = [
   { name: "O'quvchi ismi", result: "Viloyat fan olimpiadasi — 1-o'rin", subject: "Matematika", year: "2026" },
   { name: "O'quvchi ismi", result: "Viloyat fan olimpiadasi — sovrinli o'rin", subject: "Fizika", year: "2026" },
@@ -48,14 +53,17 @@ export function Achievements() {
           <CarouselContent>
             {ACHIEVEMENTS.map((item, index) => (
               <CarouselItem key={`${item.subject}-${index}`} className="sm:basis-1/2 lg:basis-1/3">
-                <TiltCard className="h-full"><article className="h-full rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground"><Trophy className="size-6" /></span>
-                    <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">Namuna</span>
+                <TiltCard className="h-full"><article className="h-full overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <img src={PHOTOS[index % PHOTOS.length]} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 hover:scale-105" />
+                    <span className="absolute top-3 left-3 flex size-10 items-center justify-center rounded-xl bg-accent text-accent-foreground shadow-lg"><Trophy className="size-5" /></span>
+                    <span className="absolute top-3 right-3 rounded-full bg-card/90 px-3 py-1 text-xs font-medium text-muted-foreground">Namuna</span>
                   </div>
-                  <p className="mt-7 text-xs font-semibold text-emerald-soft">{item.subject} · {item.year}</p>
-                  <h3 className="mt-2 text-xl font-semibold">{item.name}</h3>
-                  <p className="mt-3 flex gap-2 text-sm text-white/75"><Medal className="mt-0.5 size-4 shrink-0 text-emerald-soft" />{item.result}</p>
+                  <div className="p-6">
+                    <p className="text-xs font-semibold text-accent">{item.subject} · {item.year}</p>
+                    <h3 className="mt-2 text-xl font-semibold">{item.name}</h3>
+                    <p className="mt-3 flex gap-2 text-sm text-muted-foreground"><Medal className="mt-0.5 size-4 shrink-0 text-accent" />{item.result}</p>
+                  </div>
                 </article></TiltCard>
               </CarouselItem>
             ))}
