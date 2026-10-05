@@ -48,7 +48,7 @@ export function AnimatedHeading({
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-1 align-bottom" aria-hidden>
           <motion.span
-            className="text-gradient-vivid inline-block"
+            className="inline-block"
             variants={{
               hidden: { y: "110%", opacity: 0, rotate: 4 },
               show: { y: 0, opacity: 1, rotate: 0, transition: { duration: 0.6, ease: EASE } },
