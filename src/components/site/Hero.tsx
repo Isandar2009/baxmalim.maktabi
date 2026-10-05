@@ -19,8 +19,9 @@ export function Hero() {
         height={1008}
         className="absolute inset-0 size-full object-cover opacity-25"
       />
-      <div aria-hidden className="glow-sphere-emerald pointer-events-none absolute -top-32 -left-32 size-[34rem] animate-pulse" />
-      <div aria-hidden className="glow-sphere-cyan pointer-events-none absolute -right-32 bottom-0 size-[30rem] animate-pulse" />
+      <div aria-hidden className="absolute inset-0 bg-navy-deep/60" />
+      <div aria-hidden className="hidden glow-sphere-emerald pointer-events-none absolute -top-32 -left-32 size-[34rem] animate-pulse" />
+      <div aria-hidden className="hidden glow-sphere-cyan pointer-events-none absolute -right-32 bottom-0 size-[30rem] animate-pulse" />
       <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 lg:px-8 lg:pt-24 lg:pb-28">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">
           <Award className="size-4" />
