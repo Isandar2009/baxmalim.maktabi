@@ -168,6 +168,9 @@ export function Parallax({
 }
 
 export function AmbientGlow() {
+  return null;
+}
+export function _OldAmbientGlow() {
   const { scrollYProgress } = useScroll();
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -400]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, 300]);
