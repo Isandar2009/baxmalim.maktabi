@@ -48,7 +48,7 @@ export function Hero() {
         <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" delay={0.15}>
           {highlights.map((h) => (
             <StaggerItem key={h.title}><TiltCard
-              className="stat-glass h-full rounded-2xl p-5"
+              className="h-full rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md transition-colors hover:bg-white/15"
             >
               <h.icon className="size-6 text-emerald-soft" />
               <h3 className="mt-4 text-base font-semibold">{h.title}</h3>
