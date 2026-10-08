@@ -7,10 +7,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-card/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/60 backdrop-blur-2xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#bosh-sahifa" className="flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card p-1 ring-1 ring-border shadow-[0_0_20px_-4px_var(--accent)]">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground p-1 shadow-[0_0_20px_-4px_var(--accent)]">
             <img
               src={logoAsset.url}
               alt="Baxmal tumani ixtisoslashtirilgan maktabi logotipi"

@@ -48,7 +48,7 @@ export function AnimatedHeading({
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-1 align-bottom" aria-hidden>
           <motion.span
-            className="inline-block"
+            className="text-gradient-vivid inline-block"
             variants={{
               hidden: { y: "110%", opacity: 0, rotate: 4 },
               show: { y: 0, opacity: 1, rotate: 0, transition: { duration: 0.6, ease: EASE } },
@@ -174,11 +174,11 @@ export function AmbientGlow() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
       <motion.div style={{ y: y1 }} animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-40 -left-32 size-[36rem] rounded-full bg-accent/10 blur-[120px]" />
+        className="absolute -top-40 -left-32 size-[36rem] rounded-full bg-accent/15 blur-[120px]" />
       <motion.div style={{ y: y2 }} animate={{ scale: [1.1, 1, 1.1] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/3 -right-40 size-[32rem] rounded-full bg-[var(--cyan)]/10 blur-[120px]" />
+        className="absolute top-1/3 -right-40 size-[32rem] rounded-full bg-[var(--cyan)]/15 blur-[120px]" />
       <motion.div animate={{ x: [0, 60, 0], y: [0, -40, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-0 left-1/4 size-[34rem] rounded-full bg-[var(--indigo-glow)]/10 blur-[130px]" />
+        className="absolute bottom-0 left-1/4 size-[34rem] rounded-full bg-[var(--indigo-glow)]/25 blur-[130px]" />
     </div>
   );
 }
