@@ -14,7 +14,7 @@ export function Header() {
             <img
               src={logoAsset.url}
               alt="Baxmal tumani ixtisoslashtirilgan maktabi logotipi"
-              className="size-11 object-contain"
+              className="size-11 object-contain brightness-0 invert"
             />
           </span>
           <span className="max-w-[13rem] text-sm leading-tight font-semibold sm:max-w-none sm:text-base">
