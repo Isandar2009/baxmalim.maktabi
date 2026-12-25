@@ -13,6 +13,16 @@ import { AnimatedHeading, Parallax, Reveal, TiltCard } from "./motion";
 
 const ACHIEVEMENTS = [
   {
+    name: "Abduraxmonova Surayyo",
+    result:
+      "Baxmal tumani ixtisoslashtirilgan maktabi direktori Abduraxmonova Surayyo rus tili fanidan oliy toifani qo'lga kiritdi. Yutuqlari bardavom bo'lsin! Maktab jamoasi mustahkam sog'lik, oilaviy farovonlik va kasbiy muvaffaqiyatlar tilaydi.",
+    subject: "Rus tili · Oliy toifa",
+    year: "2026",
+    badge: "Oliy toifa",
+    image: "/abduraxmonova-surayyo.png",
+    iconColor: "text-emerald-400 bg-emerald-500/20 border-emerald-500/30",
+  },
+  {
     name: "Yil o'qituvchisi",
     result:
       "Baxmal tuman ixtisoslashtirilgan maktabi kimyo fani o'qituvchisi Jonzoqov Turg'un Karimovich tanlov g'olibi bo'ldi.",
