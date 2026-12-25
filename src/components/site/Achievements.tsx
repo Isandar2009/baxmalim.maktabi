@@ -54,6 +54,26 @@ const ACHIEVEMENTS = [
     iconColor: "text-amber-400 bg-amber-500/20 border-amber-500/30",
   },
   {
+    name: "Safarov Navro'z",
+    result:
+      "Asosiy fan olimpiadasining III (viloyat) bosqichida matematika fanidan faxrli 2-o'rinni egalladi. Matematika fani o'qituvchisi Toshtemirov Ravshanga o'quvchining salohiyatini rivojlantirishdagi hissasi uchun minnatdorlik bildiramiz. Respublika bosqichida omad tilaymiz!",
+    subject: "Matematika · Asosiy fan olimpiadasi",
+    year: "2026",
+    badge: "Viloyat bosqichi · 2-o'rin",
+    image: "/safarov-navroz.png",
+    iconColor: "text-slate-300 bg-slate-500/20 border-slate-400/30",
+  },
+  {
+    name: "O'ktamov Behruz",
+    result:
+      "Asosiy fan olimpiadasining III (viloyat) bosqichida informatika fanidan faxrli 3-o'rinni egalladi. Informatika fani o'qituvchisi Xasanova Mavjudaga o'quvchining salohiyatini rivojlantirishdagi hissasi uchun minnatdorlik bildiramiz. Respublika bosqichida omad tilaymiz!",
+    subject: "Informatika · Asosiy fan olimpiadasi",
+    year: "2026",
+    badge: "Viloyat bosqichi · 3-o'rin",
+    image: "/oktamov-behruz.png",
+    iconColor: "text-blue-400 bg-blue-500/20 border-blue-500/30",
+  },
+  {
     name: "Fan Olimpiadasi G'olibi",
     result: "Viloyat fan olimpiadasida 1-o'rin va Respublika yo'llanmasi",
     subject: "Matematika",
