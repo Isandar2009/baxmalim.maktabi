@@ -8,7 +8,6 @@ import { About } from "@/components/site/About";
 import { Facilities } from "@/components/site/Facilities";
 import { News } from "@/components/site/News";
 import { Admission } from "@/components/site/Admission";
-import { Team } from "@/components/site/Team";
 import { Achievements } from "@/components/site/Achievements";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
@@ -34,7 +33,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const sections = [Specializations, About, Team, Facilities, News, Admission, Faq, Contact];
+  const sections = [Specializations, About, Facilities, News, Admission, Faq, Contact];
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen scroll-smooth overflow-x-clip bg-background">
@@ -44,14 +43,14 @@ function Index() {
         <main>
           <Hero />
           <Stats />
-          {sections.slice(0, 4).map((S, i) => (
+          {sections.slice(0, 3).map((S, i) => (
             <Reveal key={i}>
               <S />
             </Reveal>
           ))}
           <Achievements />
-          {sections.slice(4).map((S, i) => (
-            <Reveal key={i + 4}>
+          {sections.slice(3).map((S, i) => (
+            <Reveal key={i + 3}>
               <S />
             </Reveal>
           ))}
