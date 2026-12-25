@@ -149,7 +149,7 @@ export function Achievements() {
               {ACHIEVEMENTS.map((item, index) => (
                 <CarouselItem key={`${item.subject}-${index}`} className="basis-[88%] sm:basis-1/2 lg:basis-1/3">
                   <TiltCard className="h-full">
-                    <article className="flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/10 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-emerald-400/40 hover:bg-white/15 sm:p-7">
+                    <article className="flex h-full flex-col justify-start rounded-3xl border border-white/15 bg-white/10 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-emerald-400/40 hover:bg-white/15 sm:p-7">
                       <div>
                         <div className="flex items-center justify-between gap-3">
                           {item.image ? (
@@ -183,16 +183,16 @@ export function Achievements() {
                         <span className="leading-relaxed">{item.result}</span>
                       </div>
                       {item.scoreImage && (
-                        <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-slate-950/25 p-3">
+                        <div className="mt-4 grid grid-cols-4 gap-1.5 rounded-2xl border border-white/10 bg-slate-950/25 p-2">
                           {[
                             ["Gapirmoqda", "7.0"],
                             ["Tinglash", "8.5"],
                             ["O'qish", "9.0"],
                             ["Yozish", "7.0"],
                           ].map(([label, score]) => (
-                            <div key={label} className="rounded-xl bg-white/10 px-3 py-2">
-                              <p className="text-[10px] font-semibold text-slate-300">{label}</p>
-                              <p className="mt-0.5 text-lg font-extrabold text-cyan-300">{score}</p>
+                            <div key={label} className="rounded-lg bg-white/10 px-1.5 py-2 text-center">
+                              <p className="truncate text-[9px] font-semibold text-slate-300 sm:text-[10px]">{label}</p>
+                              <p className="mt-0.5 text-base font-extrabold text-cyan-300">{score}</p>
                             </div>
                           ))}
                         </div>
