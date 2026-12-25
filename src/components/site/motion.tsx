@@ -28,10 +28,12 @@ export function Reveal({ children, className }: { children: ReactNode; className
 export function AnimatedHeading({
   text,
   className,
+  textClassName = "text-gradient-vivid",
   as = "h2",
 }: {
   text: string;
   className?: string;
+  textClassName?: string;
   as?: "h1" | "h2";
 }) {
   const Tag = as === "h1" ? motion.h1 : motion.h2;
@@ -48,7 +50,7 @@ export function AnimatedHeading({
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-1 align-bottom" aria-hidden>
           <motion.span
-            className="text-gradient-vivid inline-block"
+            className={`${textClassName} inline-block`}
             variants={{
               hidden: { y: "85%", opacity: 0 },
               show: { y: 0, opacity: 1, transition: { duration: 0.8, ease: EASE } },

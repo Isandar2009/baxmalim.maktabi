@@ -117,6 +117,7 @@ export function Achievements() {
             <AnimatedHeading
               text="Erishilgan yuksak yutuqlar"
               className="mt-3 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-extrabold text-white sm:text-4xl lg:text-5xl"
+              textClassName="bg-gradient-to-r from-white via-cyan-200 to-emerald-300 bg-clip-text text-transparent"
             />
             <p className="mt-3 text-sm text-slate-300 sm:mt-4 sm:text-base">
               Respublika va viloyat olimpiadalari g'oliblari, xalqaro til sertifikati egalari va chet el OTMlariga kirgan bitiruvchilarimiz.
@@ -183,17 +184,20 @@ export function Achievements() {
                         <span className="leading-relaxed">{item.result}</span>
                       </div>
                       {item.scoreImage && (
-                        <div className="mt-4 grid grid-cols-4 gap-1.5 rounded-2xl border border-white/10 bg-slate-950/25 p-2">
+                        <div className="mt-3 flex flex-wrap gap-1.5">
                           {[
                             ["Gapirmoqda", "7.0"],
                             ["Tinglash", "8.5"],
                             ["O'qish", "9.0"],
                             ["Yozish", "7.0"],
                           ].map(([label, score]) => (
-                            <div key={label} className="rounded-lg bg-white/10 px-1.5 py-2 text-center">
-                              <p className="truncate text-[9px] font-semibold text-slate-300 sm:text-[10px]">{label}</p>
-                              <p className="mt-0.5 text-base font-extrabold text-cyan-300">{score}</p>
-                            </div>
+                            <span
+                              key={label}
+                              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-slate-300"
+                            >
+                              {label}
+                              <strong className="text-xs font-extrabold text-cyan-300">{score}</strong>
+                            </span>
                           ))}
                         </div>
                       )}

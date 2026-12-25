@@ -49,6 +49,7 @@ export function Admission() {
             <AnimatedHeading
               text="Qabul shartlari va saralash bosqichlari"
               className="mt-3 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-extrabold text-white sm:text-4xl lg:text-5xl"
+              textClassName="bg-gradient-to-r from-white via-cyan-200 to-emerald-300 bg-clip-text text-transparent"
             />
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-lg">
               Maktabimizga o'quvchilar chuqurlashtirilgan Aniq va Tabiiy fanlar yo'nalishlariga qat'iy shaffoflik va adolatli sinovlar asosida qabul qilinadi.
