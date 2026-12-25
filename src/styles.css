@@ -103,13 +103,28 @@
     border-color: var(--color-border);
   }
 
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   body {
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    -webkit-tap-highlight-color: oklch(0.62 0.16 162 / 0.14);
     background-image: 
       radial-gradient(at 10% 20%, oklch(0.62 0.16 162 / 0.03) 0px, transparent 50%),
       radial-gradient(at 90% 80%, oklch(0.24 0.08 260 / 0.04) 0px, transparent 50%);
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+    @media (min-width: 1024px) {
+      scroll-margin-top: 5.25rem;
+    }
   }
 
   h1,
@@ -144,16 +159,29 @@
 @utility card-lift {
   box-shadow: var(--shadow-card);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lift);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lift);
+    }
   }
 }
 
 @utility section-pad {
-  padding-block: 5rem;
+  padding-block: 3.25rem;
+  @media (min-width: 640px) {
+    padding-block: 4.5rem;
+  }
   @media (min-width: 1024px) {
-    padding-block: 7.5rem;
+    padding-block: 6.75rem;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -200,10 +228,12 @@
   transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
 }
 
-.stat-glass:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -12px oklch(0.24 0.06 258 / 0.18);
-  border-color: color-mix(in oklch, var(--accent) 40%, transparent);
+@media (hover: hover) {
+  .stat-glass:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px oklch(0.24 0.06 258 / 0.18);
+    border-color: color-mix(in oklch, var(--accent) 40%, transparent);
+  }
 }
 
 /* High-tech grid background */
@@ -212,4 +242,119 @@
   background-image: 
     linear-gradient(to right, oklch(0.22 0.05 260 / 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, oklch(0.22 0.05 260 / 0.04) 1px, transparent 1px);
+}
+
+/* Gentle, silky popup & reveal keyframes */
+@keyframes dialog-overlay-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(6px);
+  }
+}
+
+@keyframes dialog-overlay-out {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(6px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes dialog-content-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 18px)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dialog-content-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.975);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-overlay-smooth[data-state="open"] {
+  animation: dialog-overlay-in 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dialog-overlay-smooth[data-state="closed"] {
+  animation: dialog-overlay-out 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.dialog-content-smooth[data-state="open"] {
+  animation: dialog-content-in 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dialog-content-smooth[data-state="closed"] {
+  animation: dialog-content-out 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.accordion-content-smooth[data-state="open"] {
+  animation: accordion-down 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.accordion-content-smooth[data-state="closed"] {
+  animation: accordion-up 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.animate-soft-fade {
+  animation: soft-fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-overlay-smooth,
+  .dialog-content-smooth,
+  .accordion-content-smooth,
+  .animate-soft-fade {
+    animation-duration: 0.01ms !important;
+  }
 }

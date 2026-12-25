@@ -8,9 +8,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="surface-navy relative overflow-hidden border-t border-white/10 pt-16 pb-12">
+    <footer className="surface-navy relative overflow-hidden border-t border-white/10 pt-12 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pt-16 sm:pb-12">
       {/* Background glow */}
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 size-[36rem] rounded-full bg-emerald-500/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -bottom-32 left-1/2 size-72 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[90px] sm:-bottom-40 sm:size-[36rem] sm:blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
@@ -48,12 +48,12 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">
               Tezkor havolalar
             </h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 sm:mt-4 sm:block sm:space-y-2">
               {NAV.slice(0, 6).map((n) => (
                 <li key={n.href}>
                   <a
                     href={n.href}
-                    className="text-xs text-slate-300 transition hover:text-emerald-400"
+                    className="inline-block py-1.5 text-xs text-slate-300 transition hover:text-emerald-400 sm:py-0.5"
                   >
                     {n.label}
                   </a>
@@ -98,7 +98,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className={`inline-flex size-9 items-center justify-center rounded-xl bg-white/10 text-white transition-all duration-200 ${s.hover}`}
+                  className={`inline-flex size-10 items-center justify-center rounded-xl bg-white/10 text-white transition-all duration-200 active:scale-95 ${s.hover}`}
                 >
                   <s.icon className="size-4" />
                 </a>
@@ -108,16 +108,16 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-xs text-slate-400 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
           <p>© {new Date().getFullYear()} {SCHOOL.name}. Barcha huquqlar himoyalangan.</p>
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between gap-4 sm:justify-end">
             <span>Baxmal tumani, Jizzax viloyati</span>
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Yuqoriga qaytish"
-              className="inline-flex size-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-emerald-500 hover:text-slate-950"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white transition active:scale-95 hover:bg-emerald-500 hover:text-slate-950"
             >
               <ArrowUp className="size-4" />
             </button>

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 import {
   motion,
   useMotionValue,
@@ -8,17 +8,17 @@ import {
   type Variants,
 } from "framer-motion";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-const VIEWPORT = { once: true, amount: 0.15 } as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
+const VIEWPORT = { once: true, amount: 0.05 } as const;
 
 export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, scale: 0.96, y: 40 }}
+      initial={{ opacity: 0, scale: 0.985, y: 22 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       viewport={VIEWPORT}
-      transition={{ duration: 0.8, ease: EASE }}
+      transition={{ duration: 0.95, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -42,7 +42,7 @@ export function AnimatedHeading({
       initial="hidden"
       whileInView="show"
       viewport={VIEWPORT}
-      transition={{ staggerChildren: 0.07 }}
+      transition={{ staggerChildren: 0.055 }}
       aria-label={text}
     >
       {words.map((w, i) => (
@@ -50,8 +50,8 @@ export function AnimatedHeading({
           <motion.span
             className="text-gradient-vivid inline-block"
             variants={{
-              hidden: { y: "110%", opacity: 0, rotate: 4 },
-              show: { y: 0, opacity: 1, rotate: 0, transition: { duration: 0.6, ease: EASE } },
+              hidden: { y: "85%", opacity: 0 },
+              show: { y: 0, opacity: 1, transition: { duration: 0.8, ease: EASE } },
             }}
           >
             {w}
@@ -65,16 +65,16 @@ export function AnimatedHeading({
 
 const itemVariants: Record<"up" | "left" | "right", Variants> = {
   up: {
-    hidden: { opacity: 0, y: 50, scale: 0.95 },
-    show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } },
+    hidden: { opacity: 0, y: 24, scale: 0.98 },
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.85, ease: EASE } },
   },
   left: {
-    hidden: { opacity: 0, x: -60, rotate: -2 },
-    show: { opacity: 1, x: 0, rotate: 0, transition: { duration: 0.7, ease: EASE } },
+    hidden: { opacity: 0, x: -28, scale: 0.985 },
+    show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.85, ease: EASE } },
   },
   right: {
-    hidden: { opacity: 0, x: 60, rotate: 2 },
-    show: { opacity: 1, x: 0, rotate: 0, transition: { duration: 0.7, ease: EASE } },
+    hidden: { opacity: 0, x: 28, scale: 0.985 },
+    show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.85, ease: EASE } },
   },
 };
 
@@ -121,8 +121,18 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
   const ry = useMotionValue(0);
   const srx = useSpring(rx, { stiffness: 200, damping: 20 });
   const sry = useSpring(ry, { stiffness: 200, damping: 20 });
+  const [hoverEnabled, setHoverEnabled] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setHoverEnabled(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
 
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!hoverEnabled) return;
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
@@ -140,7 +150,7 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
       style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
       onMouseMove={onMove}
       onMouseLeave={reset}
-      whileHover={{ y: -6 }}
+      {...(hoverEnabled ? { whileHover: { y: -6 } } : {})}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
     >
       {children}
@@ -177,18 +187,18 @@ export function AmbientGlow() {
         style={{ y: y1 }}
         animate={{ scale: [1, 1.12, 1] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-40 -left-32 size-[36rem] rounded-full bg-emerald-500/10 blur-[130px]"
+        className="absolute -top-28 -left-24 size-64 rounded-full bg-emerald-500/10 blur-[90px] sm:-top-40 sm:-left-32 sm:size-[36rem] sm:blur-[130px]"
       />
       <motion.div
         style={{ y: y2 }}
         animate={{ scale: [1.1, 1, 1.1] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/3 -right-40 size-[32rem] rounded-full bg-cyan-500/10 blur-[130px]"
+        className="absolute top-1/3 -right-28 size-60 rounded-full bg-cyan-500/10 blur-[90px] sm:-right-40 sm:size-[32rem] sm:blur-[130px]"
       />
       <motion.div
         animate={{ x: [0, 60, 0], y: [0, -40, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-0 left-1/4 size-[34rem] rounded-full bg-indigo-500/10 blur-[140px]"
+        className="absolute bottom-0 left-1/4 size-64 rounded-full bg-indigo-500/10 blur-[95px] sm:size-[34rem] sm:blur-[140px]"
       />
     </div>
   );

@@ -77,21 +77,21 @@ export function Facilities() {
     <section id="imkoniyatlar" className="section-pad relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="glow-badge text-xs font-bold text-emerald-600 dark:text-emerald-400">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="glow-badge text-[11px] font-bold text-emerald-600 sm:text-xs dark:text-emerald-400">
             Infratuzilma va sharoitlar
           </span>
           <AnimatedHeading
             text="Maktabimizdagi zamonaviy imkoniyatlar"
-            className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl"
+            className="mt-3 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-extrabold sm:text-4xl lg:text-5xl"
           />
-          <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 text-sm text-muted-foreground sm:mt-4 sm:text-lg">
             O'quvchilarimizning nazariy bilimlarini amaliyotda mustahkamlash uchun yaratilgan qulay shart-sharoitlar bilan tanishing.
           </p>
         </div>
 
-        {/* Tab Buttons */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+        {/* Tab Buttons: horizontal swipe strip on mobile, centered wrap on sm+ */}
+        <div className="no-scrollbar -mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-10 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0">
           {ITEMS.map((item) => {
             const isActive = active.id === item.id;
             return (
@@ -99,13 +99,13 @@ export function Facilities() {
                 key={item.id}
                 type="button"
                 onClick={() => handleSelect(item)}
-                className={`flex items-center gap-2 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-300 ${
+                className={`flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-4 py-2.5 text-xs font-bold transition-all duration-300 active:scale-[0.98] sm:py-3 sm:text-sm ${
                   isActive
-                    ? "bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-500/25 scale-105"
-                    : "border border-border/80 bg-card hover:bg-secondary text-foreground/80"
+                    ? "bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-500/25 sm:scale-105"
+                    : "border border-border/80 bg-card text-foreground/80 hover:bg-secondary"
                 }`}
               >
-                <item.icon className="size-4" />
+                <item.icon className="size-4 shrink-0" />
                 <span>{item.name}</span>
               </button>
             );
@@ -113,45 +113,45 @@ export function Facilities() {
         </div>
 
         {/* Detailed Showcase Grid */}
-        <div className="mt-10 overflow-hidden rounded-3xl border border-border/80 bg-card/90 shadow-2xl backdrop-blur-xl">
-          <div className="grid lg:grid-cols-12 gap-0">
+        <div className="mt-6 overflow-hidden rounded-3xl border border-border/80 bg-card/90 shadow-2xl backdrop-blur-xl sm:mt-10">
+          <div className="grid gap-0 lg:grid-cols-12">
             {/* Left: Visual Gallery */}
-            <div className="lg:col-span-7 bg-slate-950 p-4 sm:p-6 flex flex-col justify-between">
+            <div className="flex flex-col justify-between bg-slate-950 p-3.5 sm:p-6 lg:col-span-7">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10">
                 <img
                   key={activeImg}
                   src={activeImg}
                   alt={active.title}
                   loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
+                  className="animate-soft-fade size-full object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 rounded-full bg-slate-950/70 border border-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                <div className="absolute top-3 left-3 rounded-full border border-white/20 bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md sm:text-xs">
                   {active.name}
                 </div>
               </div>
 
               {/* Thumbnails if available */}
               {"gallery" in active && Array.isArray(active.gallery) && (
-                <div className="mt-4 flex gap-3">
+                <div className="no-scrollbar mt-3 flex gap-2.5 overflow-x-auto pb-1 sm:mt-4 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setActiveImg(active.image)}
-                    className={`relative h-16 w-24 overflow-hidden rounded-xl border-2 transition ${
-                      activeImg === active.image ? "border-emerald-400 scale-105" : "border-white/20 opacity-70"
+                    className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition sm:h-16 sm:w-24 ${
+                      activeImg === active.image ? "border-emerald-400" : "border-white/20 opacity-70"
                     }`}
                   >
-                    <img src={active.image} alt="thumbnail" className="size-full object-cover" />
+                    <img src={active.image} alt={`${active.name} 1`} className="size-full object-cover" />
                   </button>
                   {active.gallery.map((src, i) => (
                     <button
                       key={src}
                       type="button"
                       onClick={() => setActiveImg(src)}
-                      className={`relative h-16 w-24 overflow-hidden rounded-xl border-2 transition ${
-                        activeImg === src ? "border-emerald-400 scale-105" : "border-white/20 opacity-70"
+                      className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition sm:h-16 sm:w-24 ${
+                        activeImg === src ? "border-emerald-400" : "border-white/20 opacity-70"
                       }`}
                     >
-                      <img src={src} alt={`thumbnail-${i}`} className="size-full object-cover" />
+                      <img src={src} alt={`${active.name} ${i + 2}`} className="size-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -159,34 +159,34 @@ export function Facilities() {
             </div>
 
             {/* Right: Info & Features */}
-            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
+            <div key={active.id} className="animate-soft-fade flex flex-col justify-between p-5 sm:p-8 lg:col-span-5 lg:p-10">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                     <active.icon className="size-5" />
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground sm:text-xs">
                     Ixtisoslashgan jihozlar
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-bold sm:text-3xl text-foreground leading-snug">
+                <h3 className="mt-4 text-xl font-bold leading-snug text-foreground sm:text-2xl lg:text-3xl">
                   {active.title}
                 </h3>
 
-                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:mt-4">
                   {active.text}
                 </p>
 
                 {/* Features Checklist */}
-                <div className="mt-6 space-y-2.5">
+                <div className="mt-5 space-y-2.5 sm:mt-6">
                   <p className="text-xs font-bold uppercase tracking-wider text-foreground">
                     Mavjud imkoniyatlar:
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {active.features.map((feat) => (
                       <div key={feat} className="flex items-center gap-2 rounded-xl bg-secondary/60 p-2.5 text-xs font-medium text-foreground">
-                        <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
+                        <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -194,10 +194,10 @@ export function Facilities() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-border/80">
+              <div className="mt-6 border-t border-border/80 pt-5 sm:mt-8 sm:pt-6">
                 <a
                   href="#qabul"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 py-3 text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition hover:opacity-95"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 py-3 text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition active:scale-[0.98] hover:opacity-95"
                 >
                   <Sparkles className="size-4" />
                   Ushbu muhitda ta'lim olish

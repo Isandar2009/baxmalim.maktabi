@@ -78,16 +78,16 @@ export function Achievements() {
       <div className="pointer-events-none absolute bottom-0 left-10 size-80 rounded-full bg-emerald-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end sm:gap-4">
           <div className="max-w-2xl">
-            <span className="glow-badge text-xs font-bold text-emerald-300">
+            <span className="glow-badge text-[11px] font-bold text-emerald-300 sm:text-xs">
               O'quvchilarimiz Faxrimiz
             </span>
             <AnimatedHeading
               text="Erishilgan yuksak yutuqlar"
-              className="mt-3 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl"
+              className="mt-3 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-extrabold text-white sm:text-4xl lg:text-5xl"
             />
-            <p className="mt-4 text-sm sm:text-base text-slate-300">
+            <p className="mt-3 text-sm text-slate-300 sm:mt-4 sm:text-base">
               Respublika va viloyat olimpiadalari g'oliblari, xalqaro til sertifikati egalari va chet el OTMlariga kirgan bitiruvchilarimiz.
             </p>
           </div>
@@ -97,7 +97,7 @@ export function Achievements() {
               type="button"
               onClick={() => api?.scrollPrev()}
               aria-label="Oldingi"
-              className="flex size-11 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 active:scale-95"
+              className="flex size-10 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white backdrop-blur-md transition active:scale-95 hover:bg-white/20 sm:size-11"
             >
               <ArrowLeft className="size-5" />
             </button>
@@ -105,7 +105,7 @@ export function Achievements() {
               type="button"
               onClick={() => api?.scrollNext()}
               aria-label="Keyingi"
-              className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold shadow-lg shadow-emerald-500/25 transition hover:scale-105 active:scale-95"
+              className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition active:scale-95 hover:scale-105 sm:size-11"
             >
               <ArrowRight className="size-5" />
             </button>
@@ -113,33 +113,33 @@ export function Achievements() {
         </div>
 
         <Reveal>
-          <Carousel setApi={setApi} opts={{ align: "start", loop: true }} className="mt-10">
+          <Carousel setApi={setApi} opts={{ align: "start", loop: true }} className="mt-7 sm:mt-10">
             <CarouselContent>
               {ACHIEVEMENTS.map((item, index) => (
-                <CarouselItem key={`${item.subject}-${index}`} className="sm:basis-1/2 lg:basis-1/3">
+                <CarouselItem key={`${item.subject}-${index}`} className="basis-[88%] sm:basis-1/2 lg:basis-1/3">
                   <TiltCard className="h-full">
-                    <article className="h-full flex flex-col justify-between rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-7 backdrop-blur-xl shadow-xl transition-all duration-300 hover:border-emerald-400/40 hover:bg-white/15">
+                    <article className="flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/10 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-emerald-400/40 hover:bg-white/15 sm:p-7">
                       <div>
                         <div className="flex items-center justify-between gap-3">
-                          <span className={`flex size-12 items-center justify-center rounded-2xl border ${item.iconColor}`}>
-                            <Trophy className="size-6" />
+                          <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl border sm:size-12 ${item.iconColor}`}>
+                            <Trophy className="size-5 sm:size-6" />
                           </span>
-                          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-emerald-300">
+                          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-300 sm:text-xs">
                             {item.badge}
                           </span>
                         </div>
 
-                        <div className="mt-6">
-                          <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        <div className="mt-5 sm:mt-6">
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300 sm:text-xs">
                             {item.subject} · {item.year}
                           </p>
-                          <h3 className="mt-2 text-xl font-bold text-white leading-snug">
+                          <h3 className="mt-2 text-lg font-bold leading-snug text-white sm:text-xl">
                             {item.name}
                           </h3>
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-white/10 flex items-start gap-2.5 text-xs text-slate-200">
+                      <div className="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-xs text-slate-200 sm:mt-6">
                         <Medal className="mt-0.5 size-4 shrink-0 text-emerald-400" />
                         <span className="leading-relaxed">{item.result}</span>
                       </div>
@@ -152,17 +152,21 @@ export function Achievements() {
         </Reveal>
 
         {/* Indicators */}
-        <div className="mt-8 flex justify-center gap-2">
+        <div className="mt-6 flex justify-center gap-1 sm:mt-8">
           {ACHIEVEMENTS.map((_, index) => (
             <button
               key={index}
               type="button"
               aria-label={`Slayd ${index + 1}`}
               onClick={() => api?.scrollTo(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                selected === index ? "w-8 bg-emerald-400" : "w-2 bg-white/25 hover:bg-white/40"
-              }`}
-            />
+              className="flex min-h-[32px] items-center justify-center px-1"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  selected === index ? "w-8 bg-emerald-400" : "w-2 bg-white/25 hover:bg-white/40"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

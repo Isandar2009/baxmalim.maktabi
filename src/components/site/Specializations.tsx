@@ -50,20 +50,20 @@ export function Specializations() {
       </Parallax>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="glow-badge text-xs font-bold text-emerald-600 dark:text-emerald-400">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="glow-badge text-[11px] font-bold text-emerald-600 sm:text-xs dark:text-emerald-400">
             Ta'lim dasturlari
           </span>
           <AnimatedHeading
             text="Ixtisoslashtirilgan o'quv yo'nalishlari"
-            className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl"
+            className="mt-3 text-[clamp(1.45rem,6.4vw,2.1rem)] leading-tight font-extrabold sm:text-4xl lg:text-5xl"
           />
-          <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 text-sm text-muted-foreground sm:mt-4 sm:text-lg">
             O'quvchilarimiz qiziqishlari va kelajak kasblariga mos ravishda 2 ta asosiy yo'nalish bo'yicha chuqur bilim oladilar.
           </p>
         </div>
 
-        <Stagger className="mt-12 grid gap-8 lg:grid-cols-2" delay={0.15}>
+        <Stagger className="mt-8 grid gap-5 sm:mt-12 sm:gap-8 lg:grid-cols-2" delay={0.15}>
           {DIRECTIONS.map((d) => {
             const isActive = active === d.id;
             return (
@@ -71,7 +71,8 @@ export function Specializations() {
                 <TiltCard className="h-full">
                   <div
                     onMouseEnter={() => setActive(d.id)}
-                    className={`relative h-full flex flex-col justify-between overflow-hidden rounded-3xl border p-7 sm:p-9 transition-all duration-300 ${
+                    onClick={() => setActive(d.id)}
+                    className={`relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all duration-300 sm:p-8 lg:p-9 ${
                       isActive
                         ? "border-emerald-500/40 bg-card shadow-2xl shadow-emerald-500/10 ring-2 ring-emerald-500/20"
                         : "border-border/80 bg-card/80 hover:border-emerald-500/30"
@@ -79,30 +80,30 @@ export function Specializations() {
                   >
                     {/* Top gradient glow inside card */}
                     <div
-                      className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full blur-3xl opacity-30 transition-opacity"
+                      className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full opacity-30 blur-3xl transition-opacity"
                       style={{ background: d.glowColor }}
                     />
 
                     <div>
                       {/* Top icon & Badge */}
-                      <div className="flex items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <div
-                          className={`flex size-14 items-center justify-center rounded-2xl bg-gradient-to-tr ${d.color} text-white shadow-lg`}
+                          className={`flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr ${d.color} text-white shadow-lg sm:size-14`}
                         >
-                          <d.icon className="size-7" />
+                          <d.icon className="size-6 sm:size-7" />
                         </div>
-                        <span className="rounded-full border border-border bg-secondary px-3.5 py-1 text-xs font-semibold text-foreground">
+                        <span className="rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-semibold text-foreground sm:px-3.5 sm:text-xs">
                           {d.badge}
                         </span>
                       </div>
 
                       {/* Title & Subjects */}
-                      <h3 className="mt-6 text-2xl font-bold sm:text-3xl text-foreground">
+                      <h3 className="mt-5 text-xl font-bold text-foreground sm:mt-6 sm:text-3xl">
                         {d.name}
                       </h3>
 
                       {/* Subject Chips */}
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
                         {d.subjects.map((sub) => (
                           <span
                             key={sub}
@@ -114,13 +115,13 @@ export function Specializations() {
                       </div>
 
                       {/* Key Points */}
-                      <div className="mt-6 space-y-3">
+                      <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
                         <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                           Dastur afzalliklari:
                         </p>
                         <ul className="space-y-2.5">
                           {d.points.map((p) => (
-                            <li key={p} className="flex items-start gap-3 text-sm text-foreground/80">
+                            <li key={p} className="flex items-start gap-2.5 text-sm text-foreground/80 sm:gap-3">
                               <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600">
                                 <Check className="size-3" />
                               </span>
@@ -132,19 +133,19 @@ export function Specializations() {
                     </div>
 
                     {/* Bottom Career Target & Action */}
-                    <div className="mt-8 pt-5 border-t border-border/80">
-                      <p className="text-xs text-muted-foreground">
+                    <div className="mt-6 border-t border-border/80 pt-4 sm:mt-8 sm:pt-5">
+                      <p className="text-xs leading-relaxed text-muted-foreground">
                         <span className="font-semibold text-foreground">Yo'naltirilgan kasblar:</span> {d.targetCareer}
                       </p>
-                      <div className="mt-4 flex items-center justify-between">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:mt-4">
                         <a
                           href="#qabul"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 group"
+                          className="group inline-flex min-h-[36px] items-center gap-1.5 py-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
                         >
                           Qabul shartlarini ko'rish
                           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                         </a>
-                        <span className="text-xs text-muted-foreground font-medium">
+                        <span className="text-xs font-medium text-muted-foreground">
                           6–10-sinflar uchun
                         </span>
                       </div>
