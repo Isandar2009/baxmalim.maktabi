@@ -33,6 +33,17 @@ const ACHIEVEMENTS = [
     iconColor: "text-emerald-400 bg-emerald-500/20 border-emerald-500/30",
   },
   {
+    name: "IELTS 8.0 — C1",
+    result:
+      "Baxmal tumani ixtisoslashtirilgan maktabi 10-sinf o'quvchisi Safarov Quvonch Abdusalom o'g'li birinchi urinishidayoq 8.0 ballga erishdi.",
+    subject: "Safarov Quvonch Abdusalom o'g'li",
+    year: "2026",
+    badge: "IELTS C1",
+    image: "/safarov-quvonch.png",
+    scoreImage: "/safarov-ielts.png",
+    iconColor: "text-cyan-400 bg-cyan-500/20 border-cyan-500/30",
+  },
+  {
     name: "Fan Olimpiadasi G'olibi",
     result: "Viloyat fan olimpiadasida 1-o'rin va Respublika yo'llanmasi",
     subject: "Matematika",
@@ -171,6 +182,21 @@ export function Achievements() {
                         <Medal className="mt-0.5 size-4 shrink-0 text-emerald-400" />
                         <span className="leading-relaxed">{item.result}</span>
                       </div>
+                      {item.scoreImage && (
+                        <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-slate-950/25 p-3">
+                          {[
+                            ["Gapirmoqda", "7.0"],
+                            ["Tinglash", "8.5"],
+                            ["O'qish", "9.0"],
+                            ["Yozish", "7.0"],
+                          ].map(([label, score]) => (
+                            <div key={label} className="rounded-xl bg-white/10 px-3 py-2">
+                              <p className="text-[10px] font-semibold text-slate-300">{label}</p>
+                              <p className="mt-0.5 text-lg font-extrabold text-cyan-300">{score}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </article>
                   </TiltCard>
                 </CarouselItem>
