@@ -23,6 +23,16 @@ const ACHIEVEMENTS = [
     iconColor: "text-amber-400 bg-amber-500/20 border-amber-500/30",
   },
   {
+    name: "Xalq ta'limi a'lochisi",
+    result:
+      "Informatika fani o'qituvchisi Xasanova Mavjuda Xo'jamurodovna uzoq yillik samarali faoliyati va ta'lim rivojiga qo'shgan hissasi uchun ko'krak nishoni bilan taqdirlandi.",
+    subject: "Xasanova Mavjuda Xo'jamurodovna",
+    year: "2026",
+    badge: "Xalq ta'limi a'lochisi",
+    image: "/mavjuda-xasanova.png",
+    iconColor: "text-emerald-400 bg-emerald-500/20 border-emerald-500/30",
+  },
+  {
     name: "Fan Olimpiadasi G'olibi",
     result: "Viloyat fan olimpiadasida 1-o'rin va Respublika yo'llanmasi",
     subject: "Matematika",
