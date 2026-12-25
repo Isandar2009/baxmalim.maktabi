@@ -22,6 +22,9 @@ export function Stats() {
             text="Maktabimizning asosiy statistikasi"
             className="mt-3 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-extrabold sm:text-4xl lg:text-5xl"
           />
+          <p className="mt-3 inline-flex rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold text-emerald-700 sm:text-sm dark:text-emerald-300">
+            2025/2026 o'quv yili yakuniy natijalari
+          </p>
           <p className="mt-3 text-sm text-muted-foreground sm:mt-4 sm:text-lg">
             Baxmal tumani ixtisoslashtirilgan maktabi erishgan rasmiy natijalar va sifat ko'rsatkichlari.
           </p>
