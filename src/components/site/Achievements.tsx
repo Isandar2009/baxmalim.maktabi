@@ -83,46 +83,6 @@ const ACHIEVEMENTS = [
     image: "/oktamov-behruz.png",
     iconColor: "text-blue-400 bg-blue-500/20 border-blue-500/30",
   },
-  {
-    name: "Fan Olimpiadasi G'olibi",
-    result: "Viloyat fan olimpiadasida 1-o'rin va Respublika yo'llanmasi",
-    subject: "Matematika",
-    year: "2026",
-    badge: "1-o'rin Oltin",
-    iconColor: "text-amber-400 bg-amber-500/20 border-amber-500/30",
-  },
-  {
-    name: "Xalqaro Til Sertifikati",
-    result: "IELTS 7.5 (C1 daraja) xalqaro imtihonida yuksak natija",
-    subject: "Ingliz tili",
-    year: "2026",
-    badge: "IELTS C1",
-    iconColor: "text-cyan-400 bg-cyan-500/20 border-cyan-500/30",
-  },
-  {
-    name: "Xorijiy OTM Talabasi",
-    result: "Nufuzli xorijiy universitetga to'liq grant asosida qabul",
-    subject: "Xalqaro Ta'lim",
-    year: "2026",
-    badge: "100% Grant",
-    iconColor: "text-emerald-400 bg-emerald-500/20 border-emerald-500/30",
-  },
-  {
-    name: "Kimyo-Biologiya Tanlovi",
-    result: "Milliy sertifikat A+ daraja va viloyat olimpiadasi sovrindori",
-    subject: "Kimyo va Biologiya",
-    year: "2026",
-    badge: "A+ Daraja",
-    iconColor: "text-teal-400 bg-teal-500/20 border-teal-500/30",
-  },
-  {
-    name: "Fizika & Robototexnika",
-    result: "Muhandislik va amaliy fizika bo'yicha loyiha g'olibi",
-    subject: "Fizika",
-    year: "2026",
-    badge: "Innovatsiya",
-    iconColor: "text-blue-400 bg-blue-500/20 border-blue-500/30",
-  },
 ];
 
 export function Achievements() {
