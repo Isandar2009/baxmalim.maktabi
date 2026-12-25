@@ -13,6 +13,16 @@ import { AnimatedHeading, Parallax, Reveal, TiltCard } from "./motion";
 
 const ACHIEVEMENTS = [
   {
+    name: "Yil o'qituvchisi",
+    result:
+      "Baxmal tuman ixtisoslashtirilgan maktabi kimyo fani o'qituvchisi Jonzoqov Turg'un Karimovich tanlov g'olibi bo'ldi.",
+    subject: "Jonzoqov Turg'un Karimovich",
+    year: "2026",
+    badge: "Yil o'qituvchisi",
+    image: "/turgun-jonzoqov.png",
+    iconColor: "text-amber-400 bg-amber-500/20 border-amber-500/30",
+  },
+  {
     name: "Fan Olimpiadasi G'olibi",
     result: "Viloyat fan olimpiadasida 1-o'rin va Respublika yo'llanmasi",
     subject: "Matematika",
@@ -121,9 +131,17 @@ export function Achievements() {
                     <article className="flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/10 p-5 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-emerald-400/40 hover:bg-white/15 sm:p-7">
                       <div>
                         <div className="flex items-center justify-between gap-3">
-                          <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl border sm:size-12 ${item.iconColor}`}>
-                            <Trophy className="size-5 sm:size-6" />
-                          </span>
+                          {item.image ? (
+                            <img
+                              src={item.image}
+                              alt={item.subject}
+                              className="size-14 rounded-2xl object-cover object-top ring-2 ring-amber-400/30 sm:size-16"
+                            />
+                          ) : (
+                            <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl border sm:size-12 ${item.iconColor}`}>
+                              <Trophy className="size-5 sm:size-6" />
+                            </span>
+                          )}
                           <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-300 sm:text-xs">
                             {item.badge}
                           </span>
