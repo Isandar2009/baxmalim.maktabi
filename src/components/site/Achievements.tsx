@@ -44,6 +44,16 @@ const ACHIEVEMENTS = [
     iconColor: "text-cyan-400 bg-cyan-500/20 border-cyan-500/30",
   },
   {
+    name: "Usmonqulov Fayruz",
+    result:
+      "Asosiy fan olimpiadasining III (viloyat) bosqichida kimyo fanidan faxrli 1-o'rinni egalladi. Kimyo fani o'qituvchisi Qobilov Mirsaidga o'quvchining salohiyatini rivojlantirishdagi hissasi uchun minnatdorlik bildiramiz. Respublika bosqichida omad tilaymiz!",
+    subject: "Kimyo · Asosiy fan olimpiadasi",
+    year: "2026",
+    badge: "Viloyat bosqichi · 1-o'rin",
+    image: "/usmonqulov-fayruz.png",
+    iconColor: "text-amber-400 bg-amber-500/20 border-amber-500/30",
+  },
+  {
     name: "Fan Olimpiadasi G'olibi",
     result: "Viloyat fan olimpiadasida 1-o'rin va Respublika yo'llanmasi",
     subject: "Matematika",
