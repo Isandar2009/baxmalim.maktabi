@@ -117,7 +117,7 @@ export function Achievements() {
             <AnimatedHeading
               text="Erishilgan yuksak yutuqlar"
               className="mt-3 text-[clamp(1.5rem,6.5vw,2.1rem)] leading-tight font-extrabold text-white sm:text-4xl lg:text-5xl"
-              textClassName="bg-gradient-to-r from-white via-cyan-200 to-emerald-300 bg-clip-text text-transparent"
+              textClassName="text-gradient-emerald"
             />
             <p className="mt-3 text-sm text-slate-300 sm:mt-4 sm:text-base">
               Respublika va viloyat olimpiadalari g'oliblari, xalqaro til sertifikati egalari va chet el OTMlariga kirgan bitiruvchilarimiz.
@@ -186,10 +186,10 @@ export function Achievements() {
                       {item.scoreImage && (
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {[
-                            ["Gapirmoqda", "7.0"],
-                            ["Tinglash", "8.5"],
-                            ["O'qish", "9.0"],
-                            ["Yozish", "7.0"],
+                            ["Speaking", "7.0"],
+                            ["Listening", "8.5"],
+                            ["Reading", "9.0"],
+                            ["Writing", "7.0"],
                           ].map(([label, score]) => (
                             <span
                               key={label}
